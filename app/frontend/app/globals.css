@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* Dark mode follows the class on <html> (set from the system or the theme switch). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ Alpine Volt tokens */
+:root {
+  --bg: #f3f5f8;
+  --fg: #0e1726;
+  --fg-2: #5b6678;
+  --surface: #ffffff;            /* calm matte surface for tables and charts */
+  --surface-2: #e9edf2;
+  --hairline: rgba(14, 23, 38, 0.1);
+  --accent: #0b8f7c;             /* fills, selection, focus (non-text, ≥ 3:1) */
+  --accent-ink: #087565;         /* accent used as text or behind white text (≥ 4.5:1) */
+  --on-accent: #ffffff;
+  --accent-soft: #d8edea;         /* soft accent fill behind body text (fg 14.7:1) */
+  --gap: #ffb020;
+  --warn: #ffb020;
+  --error: #f0544f;
+  --success: #12c2a8;
+  --npv-neg: #e66101;
+  --npv-mid: #eef1f5;
+  --npv-pos: #2c7bb6;
+
+  /* glass: regular (panels with text) */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-rim-top: rgba(255, 255, 255, 0.95);
+  --glass-rim-bottom: rgba(255, 255, 255, 0.25);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 10px 30px -8px rgba(14, 23, 38, 0.22), 0 2px 6px -2px rgba(14, 23, 38, 0.1);
+  --glass-blur: blur(24px) saturate(180%);
+  /* glass: clear (small controls directly on the map), light in light mode, dark in dark mode;
+     the tint keeps labels ≥ 4.5:1 over the map */
+  --clear-dim: rgba(255, 255, 255, 0.72);
+  --clear-fg: #0e1726;
+  --clear-rim-top: rgba(255, 255, 255, 0.95);
+  --clear-rim-bottom: rgba(14, 23, 38, 0.1);
+  --clear-shadow: 0 6px 18px -6px rgba(14, 23, 38, 0.28);
+  --clear-blur: blur(12px) saturate(160%);
+  --tooltip-bg: #ffffff;
+  /* focus ring of the Liquid Glass UI controls (components/liquid-glass) */
+  --glass-focus: var(--accent);
+  /* colour of the light a press lets into the glass (Liquid Glass UI; without it dark glass lights up in its own navy) */
+  --glass-glow: var(--accent);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #070b14;
+  --fg: #e9eef5;
+  --fg-2: #9aa6b8;
+  --surface: #0f1522;
+  --surface-2: #182132;
+  --hairline: rgba(233, 238, 245, 0.1);
+  --accent: #12c2a8;
+  --accent-ink: #12c2a8;
+  --on-accent: #070b14;
+  --accent-soft: #103f42;         /* fg 9.9:1 */
+  --npv-mid: #2a3242;
+
+  --glass-bg: rgba(14, 20, 32, 0.55);
+  --glass-rim-top: rgba(255, 255, 255, 0.22);
+  --glass-rim-bottom: rgba(255, 255, 255, 0.04);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.6), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --clear-dim: rgba(4, 7, 14, 0.5);
+  --clear-fg: #ffffff;
+  --clear-rim-top: rgba(255, 255, 255, 0.28);
+  --clear-rim-bottom: rgba(255, 255, 255, 0.05);
+  --clear-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35);
+  --tooltip-bg: #121a29;
+
+  color-scheme: dark;
+}
+
+/* Reduced transparency / more contrast (operating-system setting): glass becomes almost opaque
+   with a stronger rim. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.97);
+    --clear-dim: rgba(255, 255, 255, 0.97);
+    --glass-blur: none;
+    --clear-blur: none;
+    --glass-rim-top: rgba(14, 23, 38, 0.45);
+    --glass-rim-bottom: rgba(14, 23, 38, 0.45);
+    --clear-rim-top: rgba(14, 23, 38, 0.45);
+    --clear-rim-bottom: rgba(14, 23, 38, 0.45);
+  }
+  .dark {
+    --glass-bg: rgba(10, 14, 24, 0.97);
+    --clear-dim: rgba(4, 7, 14, 0.95);
+    --glass-rim-top: rgba(233, 238, 245, 0.5);
+    --glass-rim-bottom: rgba(233, 238, 245, 0.5);
+    --clear-rim-top: rgba(255, 255, 255, 0.7);
+    --clear-rim-bottom: rgba(255, 255, 255, 0.7);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-gap: var(--gap);
+  --color-warn: var(--warn);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  --color-npv-neg: var(--npv-neg);
+  --color-npv-pos: var(--npv-pos);
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, var(--font-inter), "Segoe UI", Roboto, sans-serif;
+  --radius-panel: 24px;
+}
+
+/* ------------------------------------------------------------------ glass materials */
+/* Rim of light: 1px gradient border (brighter at the top) drawn with a masked pseudo element. */
+@utility glass-regular {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
+  color: var(--fg);
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to bottom, var(--glass-rim-top), var(--glass-rim-bottom));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@utility glass-clear {
+  position: relative;
+  background: var(--clear-dim);
+  -webkit-backdrop-filter: var(--clear-blur);
+  backdrop-filter: var(--clear-blur);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), var(--clear-shadow);
+  color: var(--clear-fg);
+  font-weight: 600;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to bottom, var(--clear-rim-top), var(--clear-rim-bottom));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Optional refinement: edge refraction (SVG displacement) only where Chromium supports
+   SVG filters in backdrop-filter; everything else keeps the plain blur. */
+@supports (backdrop-filter: url(#x)) and (not (-webkit-touch-callout: none)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .glass-lens {
+      backdrop-filter: url(#glass-lens) var(--glass-blur);
+    }
+  }
+}
+
+/* Calm matte surface for content (tables, charts): no glass, no gloss. */
+@utility surface {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* scrollable without a visible scrollbar (metric switcher on narrow screens) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus rings in the accent colour, keyboard only */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+th:focus-visible,
+tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* MapLibre attribution on glass */
+.maplibregl-ctrl-attrib {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--fg) !important;
+  border-radius: 999px !important;
+  font-size: 11px;
+  margin: 0 12px 12px 0 !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--fg) !important;
+}
+.maplibregl-ctrl-attrib-button {
+  border-radius: 999px;
+}
+

@@ -1,0 +1,4 @@
+component,preferred_local_file,usable_local,matches_snapshot,detail
+cells,cells/cells.parquet,True,False,Local rows 23414; app rows 23414; model versions []
+predictions,model/predictions.parquet,True,False,Local rows 163440; app rows 93656; model versions ['variant-A-shenzhen-spatial-v1-random_forest-500m-iwb-identity']
+break-even error calibration,data\model\v2_band_oof.parquet,True,False,Backend prefers model/v2_band_oof.parquet over app/prediction_errors.parquet

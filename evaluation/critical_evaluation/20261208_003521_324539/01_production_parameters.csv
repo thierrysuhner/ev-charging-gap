@@ -1,0 +1,2 @@
+model_version,oof_column,default_min_chance,chance_options,seed
+B-v2.3,gbm_app_w_hs,0.6,"[0.5, 0.6, 0.7, 0.8]",42

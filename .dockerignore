@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/.next
+app/frontend/out
+**/__pycache__
+**/.pytest_cache
+app/backend/.cache
+_to_delete
+data/*
+!data/app
+*.pbf
+.DS_Store

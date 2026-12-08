@@ -1,0 +1,21 @@
+
+pandas
+numpy
+osmium
+pyproj
+scikit-learn
+geopandas
+pyogrio
+pyarrow!=19.0.0
+scipy
+matplotlib
+# documentation notebooks (notebooks/): JupyterLab to read and edit, nbconvert for `make notebooks`
+jupyterlab
+nbconvert
+# optional: liest BFS-PC-Axis-Dateien (.px), nur in download_ev_data.py
+# pyaxis
+
+# App-Backend (FastAPI) und Tests
+-r app/backend/requirements.txt
+pytest
+httpx

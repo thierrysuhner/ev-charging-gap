@@ -1,0 +1,69 @@
+charger,parameter,value,source
+ac_22,avg_kw,7.4,Average-load assumption from charging curve; project reference
+ac_22,charging_share,0.5,"Assumption: share of occupied time that is spent charging; range 0.5-0.9, lower for AC (Swiss status data do not separate plugged in from charging); docs/business_case.md"
+ac_22,capex_eur,4500.0,"Agora Verkehrswende, Ladeinfrastruktur_Tab-1 (2021), per charging point"
+ac_22,eur_chf,0.94,Working EUR/CHF conversion rate
+ac_22,capex_chf,12000.0,"Swiss public AC points, CHF excl. VAT per point incl. grid connection and civil works: BFE/EnergieSchweiz LadenPunkt 2024 typical values 7,500-15,000 (2 x 22 kW station 15,000-30,000); BFE/EnergieSchweiz 2025 example network of 85 AC points 12,600; Basel and St. Gallen pilots on public ground 15,000-20,000 (INFRAS for Winterthur 2023); Wangen an der Aare 2023 24,800; range 7,500-25,000 (docs/business_case.md)"
+ac_22,opex_chf_y,300.0,"Lanz et al. 2022 (Nature Communications 13:5277): operation and maintenance of public charging 4 % of the hardware cost per year + EUR 180 (about CHF 170) for billing and backend; hardware per point 2,000-3,500 (BFE/EnergieSchweiz 2024) gives 250-310; INFRAS for Winterthur 2023: 400-800 per 2-point station; NPM 2020 (Agora): EUR 250"
+ac_22,selling_price_chf_kwh,0.53,"Median energy price incl. 8.1 % VAT of the public OCPI tariffs of Swiss operators in the SFOE status archive (github.com/ebp-group/225469-BFE-Ladeinfrastruktur-Data, data/ocpi/tariffs.json, Nov 2026; 4,211 EVSEs of 8 operators): AC 0.53 (10-90 %: 0.40-0.61), DC <150 kW 0.60 (0.50-0.69), DC >=150 kW 0.67 (0.60-0.75); time and parking fees not included"
+ac_22,payment_fee_share,0.03,Project working assumption for payment/roaming fees
+ac_22,vat_rate,0.081,Swiss VAT rate
+ac_22,energy_price_chf_kwh,0.22,"Uniform electricity price excl. VAT, used when no municipal tariff is passed (app option 'Uniform'); the app passes the ElCom tariff of the municipality by default, see ELCOM_CATEGORY"
+ac_22,grant_chf,0.0,No grant unless supplied
+ac_22,lifetime_years,10.0,Project default
+ac_22,discount_rate,0.06,Project default
+ac_22,occupancy_growth,0.06,"Yearly occupancy growth of the average Swiss public charging point 2022-2026, seasonally adjusted (scripts/occupancy_growth.py): +6 % (AC +5 %, DC +11 %); the same points grow +15-25 % but that includes ramp-up and no new competition; crash-test range 0-12 % (RANGES)"
+ac_22,ramp_up_year1,0.64,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 2,458 new sites): AC 0.64 (10-90 %: 0.59-0.69) and 0.87 (0.79-0.95); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+ac_22,ramp_up_year2,0.87,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 2,458 new sites): AC 0.64 (10-90 %: 0.59-0.69) and 0.87 (0.79-0.95); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+ac_22,ramp_up_scale,1.0,"Strength of the ramp-up: 1 = measured (scripts/ramp_up.py), 0 = a new site is as full as an established one from the start, 2 = twice the measured shortfall"
+dc_50,avg_kw,35.0,Average-load assumption from charging curve; project reference
+dc_50,charging_share,0.7,"Assumption: share of occupied time that is spent charging; range 0.5-0.9, lower for AC (Swiss status data do not separate plugged in from charging); docs/business_case.md"
+dc_50,capex_eur,40000.0,"Agora Verkehrswende, Ladeinfrastruktur_Tab-1 (2021), per charging point"
+dc_50,eur_chf,0.94,Working EUR/CHF conversion rate
+dc_50,capex_chf,45740.0,"Agora Verkehrswende 2021 (per charging point incl. grid connection) x 0.94 CHF/EUR x 1.216 Swiss cost level; factor from Nidau 2 x 150 kW: CHF 197,766 incl. VAT = CHF 91,474 net per point vs CHF 75,200 (Agora); one station, range 1.0-1.5 (docs/business_case.md); Swiss range 15,000-55,000 per point (BFE/EnergieSchweiz 2024: 2 x 50 kW 30,000-60,000 without grid contribution; Wangen an der Aare 2023: 75 kW station 109,805)"
+dc_50,opex_chf_y,700.0,"Lanz et al. 2022 (Nature Communications 13:5277): operation and maintenance of public charging 4 % of the hardware cost per year + EUR 180 (about CHF 170) for billing and backend; hardware per point 7,500-17,500 (BFE/EnergieSchweiz 2024) gives 470-870"
+dc_50,selling_price_chf_kwh,0.6,"Median energy price incl. 8.1 % VAT of the public OCPI tariffs of Swiss operators in the SFOE status archive (github.com/ebp-group/225469-BFE-Ladeinfrastruktur-Data, data/ocpi/tariffs.json, Nov 2026; 4,211 EVSEs of 8 operators): AC 0.53 (10-90 %: 0.40-0.61), DC <150 kW 0.60 (0.50-0.69), DC >=150 kW 0.67 (0.60-0.75); time and parking fees not included"
+dc_50,payment_fee_share,0.03,Project working assumption for payment/roaming fees
+dc_50,vat_rate,0.081,Swiss VAT rate
+dc_50,energy_price_chf_kwh,0.22,"Uniform electricity price excl. VAT, used when no municipal tariff is passed (app option 'Uniform'); the app passes the ElCom tariff of the municipality by default, see ELCOM_CATEGORY"
+dc_50,grant_chf,0.0,No grant unless supplied
+dc_50,lifetime_years,10.0,Project default
+dc_50,discount_rate,0.06,Project default
+dc_50,occupancy_growth,0.06,"Yearly occupancy growth of the average Swiss public charging point 2022-2026, seasonally adjusted (scripts/occupancy_growth.py): +6 % (AC +5 %, DC +11 %); the same points grow +15-25 % but that includes ramp-up and no new competition; crash-test range 0-12 % (RANGES)"
+dc_50,ramp_up_year1,0.79,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 599 new sites): DC (all DC points) 0.79 (10-90 %: 0.74-0.84) and 0.97 (0.91-1.03); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+dc_50,ramp_up_year2,0.97,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 599 new sites): DC (all DC points) 0.79 (10-90 %: 0.74-0.84) and 0.97 (0.91-1.03); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+dc_50,ramp_up_scale,1.0,"Strength of the ramp-up: 1 = measured (scripts/ramp_up.py), 0 = a new site is as full as an established one from the start, 2 = twice the measured shortfall"
+dc_150,avg_kw,75.0,Average-load assumption from charging curve; project reference
+dc_150,charging_share,0.7,"Assumption: share of occupied time that is spent charging; range 0.5-0.9, lower for AC (Swiss status data do not separate plugged in from charging); docs/business_case.md"
+dc_150,capex_eur,80000.0,"Agora Verkehrswende, Ladeinfrastruktur_Tab-1 (2021), per charging point"
+dc_150,eur_chf,0.94,Working EUR/CHF conversion rate
+dc_150,capex_chf,91470.0,"Agora Verkehrswende 2021 (per charging point incl. grid connection) x 0.94 CHF/EUR x 1.216 Swiss cost level; factor from Nidau 2 x 150 kW: CHF 197,766 incl. VAT = CHF 91,474 net per point vs CHF 75,200 (Agora); one station, range 1.0-1.5 (docs/business_case.md); confirmed by Basel IWB 150 kW station CHF 107,000 per point (INFRAS for Winterthur 2023) and BFE/EnergieSchweiz 2024: 40,000-50,000 per point plus grid connection"
+dc_150,opex_chf_y,1300.0,"Lanz et al. 2022 (Nature Communications 13:5277): operation and maintenance of public charging 4 % of the hardware cost per year + EUR 180 (about CHF 170) for billing and backend; hardware per point 17,500-40,000 (BFE/EnergieSchweiz 2024) gives 870-1,770"
+dc_150,selling_price_chf_kwh,0.67,"Median energy price incl. 8.1 % VAT of the public OCPI tariffs of Swiss operators in the SFOE status archive (github.com/ebp-group/225469-BFE-Ladeinfrastruktur-Data, data/ocpi/tariffs.json, Nov 2026; 4,211 EVSEs of 8 operators): AC 0.53 (10-90 %: 0.40-0.61), DC <150 kW 0.60 (0.50-0.69), DC >=150 kW 0.67 (0.60-0.75); time and parking fees not included"
+dc_150,payment_fee_share,0.03,Project working assumption for payment/roaming fees
+dc_150,vat_rate,0.081,Swiss VAT rate
+dc_150,energy_price_chf_kwh,0.22,"Uniform electricity price excl. VAT, used when no municipal tariff is passed (app option 'Uniform'); the app passes the ElCom tariff of the municipality by default, see ELCOM_CATEGORY"
+dc_150,grant_chf,0.0,No grant unless supplied
+dc_150,lifetime_years,10.0,Project default
+dc_150,discount_rate,0.06,Project default
+dc_150,occupancy_growth,0.06,"Yearly occupancy growth of the average Swiss public charging point 2022-2026, seasonally adjusted (scripts/occupancy_growth.py): +6 % (AC +5 %, DC +11 %); the same points grow +15-25 % but that includes ramp-up and no new competition; crash-test range 0-12 % (RANGES)"
+dc_150,ramp_up_year1,0.79,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 599 new sites): DC (all DC points) 0.79 (10-90 %: 0.74-0.84) and 0.97 (0.91-1.03); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+dc_150,ramp_up_year2,0.97,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 599 new sites): DC (all DC points) 0.79 (10-90 %: 0.74-0.84) and 0.97 (0.91-1.03); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+dc_150,ramp_up_scale,1.0,"Strength of the ramp-up: 1 = measured (scripts/ramp_up.py), 0 = a new site is as full as an established one from the start, 2 = twice the measured shortfall"
+dc_350,avg_kw,100.0,"Calibrated energy per occupied hour: Nidau 2024 (39,551 kWh at 4.0 % occupancy, SFOE archive) gives 56-62 kWh at 150 kW; sessions at >=300 kW last 31 vs 39 min (wattradar KW41-45), so x1.25 = 70-77 kWh, i.e. avg_kw about 100 at charging_share 0.7; range 90-110 (issue #7)"
+dc_350,charging_share,0.7,"Assumption: share of occupied time that is spent charging; range 0.5-0.9, lower for AC (Swiss status data do not separate plugged in from charging); docs/business_case.md"
+dc_350,capex_eur,190000.0,"Agora Verkehrswende, Ladeinfrastruktur_Tab-1 (2021), per charging point"
+dc_350,eur_chf,0.94,Working EUR/CHF conversion rate
+dc_350,capex_chf,217250.0,"Agora Verkehrswende 2021 (per charging point incl. grid connection) x 0.94 CHF/EUR x 1.216 Swiss cost level; factor from Nidau 2 x 150 kW: CHF 197,766 incl. VAT = CHF 91,474 net per point vs CHF 75,200 (Agora); one station, range 1.0-1.5 (docs/business_case.md); no Swiss source, least certain capex; Fastned 2025/26 invests about EUR 892,000 per new site incl. grid and canopy, which suggests a lower value per point"
+dc_350,opex_chf_y,2500.0,"Lanz et al. 2022 (Nature Communications 13:5277): operation and maintenance of public charging 4 % of the hardware cost per year + EUR 180 (about CHF 170) for billing and backend; hardware per point about 50,000-75,000 (assumption) gives 2,170-3,170"
+dc_350,selling_price_chf_kwh,0.67,"Median energy price incl. 8.1 % VAT of the public OCPI tariffs of Swiss operators in the SFOE status archive (github.com/ebp-group/225469-BFE-Ladeinfrastruktur-Data, data/ocpi/tariffs.json, Nov 2026; 4,211 EVSEs of 8 operators): AC 0.53 (10-90 %: 0.40-0.61), DC <150 kW 0.60 (0.50-0.69), DC >=150 kW 0.67 (0.60-0.75); time and parking fees not included"
+dc_350,payment_fee_share,0.03,Project working assumption for payment/roaming fees
+dc_350,vat_rate,0.081,Swiss VAT rate
+dc_350,energy_price_chf_kwh,0.22,"Uniform electricity price excl. VAT, used when no municipal tariff is passed (app option 'Uniform'); the app passes the ElCom tariff of the municipality by default, see ELCOM_CATEGORY"
+dc_350,grant_chf,0.0,No grant unless supplied
+dc_350,lifetime_years,10.0,Project default
+dc_350,discount_rate,0.06,Project default
+dc_350,occupancy_growth,0.06,"Yearly occupancy growth of the average Swiss public charging point 2022-2026, seasonally adjusted (scripts/occupancy_growth.py): +6 % (AC +5 %, DC +11 %); the same points grow +15-25 % but that includes ramp-up and no new competition; crash-test range 0-12 % (RANGES)"
+dc_350,ramp_up_year1,0.79,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 599 new sites): DC (all DC points) 0.79 (10-90 %: 0.74-0.84) and 0.97 (0.91-1.03); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+dc_350,ramp_up_year2,0.97,"Ramp-up of new sites, occupancy relative to the network in the same month, years 1 and 2 after the opening (scripts/ramp_up.py, SFOE archive 2022-2026, 599 new sites): DC (all DC points) 0.79 (10-90 %: 0.74-0.84) and 0.97 (0.91-1.03); from year 3 on about 1.0. The same units one year later confirm year 1 / year 2"
+dc_350,ramp_up_scale,1.0,"Strength of the ramp-up: 1 = measured (scripts/ramp_up.py), 0 = a new site is as full as an established one from the start, 2 = twice the measured shortfall"

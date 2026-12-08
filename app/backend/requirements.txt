@@ -1,0 +1,11 @@
+# Backend of the app (also used by the Docker image)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pandas>=2.2
+numpy>=2.0  # the live model (joblib) is written with numpy 2
+pyproj>=3.6
+scipy>=1.11  # coverage.py: nearest public AC point and EVs within reach (cKDTree)
+pyarrow>=15
+# live prediction of own sites (scripts/live_model.py): the fitted model only loads with the scikit-learn
+# version that wrote it (data/app/live/model.json); keep both equal (app/backend/tests/test_live.py checks it)
+scikit-learn==1.7.2

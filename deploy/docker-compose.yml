@@ -1,0 +1,35 @@
+# Runs on the VM in ~/ev-charging-gap (copied there by the GitHub workflow).
+# ~/ev-charging-gap/.env holds DOMAIN (set once by setup-vm.sh) and IMAGE (set by every deploy).
+services:
+  app:
+    image: ${IMAGE:?IMAGE not set, run a deploy from GitHub first}
+    restart: unless-stopped
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  # HTTPS in front of the app: certificate from Let's Encrypt, renewed automatically
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN not set in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:

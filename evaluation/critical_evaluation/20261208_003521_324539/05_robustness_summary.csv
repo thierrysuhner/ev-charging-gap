@@ -1,0 +1,5 @@
+charger,base_gaps,all_scenarios,positive_worst_case
+ac_22,2,0,0
+dc_150,1330,5,49
+dc_350,52,0,1
+dc_50,26,0,5

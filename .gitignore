@@ -1,0 +1,24 @@
+# Daten (gross; GitHub erlaubt keine Dateien > 100 MB, traffic_npvm hat 345 MB)
+# Ausnahme: data/app/ ist die schlanke Kopie für die App (< 20 MB, scripts/export_app_data.py)
+# Ausnahme: data/wattradar/ (2 MB, per E-Mail erhalten, Nutzungsrechte für das Projekt)
+data/*
+!data/app/
+*.pbf
+# Aufräum-Ordner
+_to_delete/
+# Python / macOS / Laufprotokolle
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+*_output.txt
+# App: Testdaten-Cache, Node, Build
+app/backend/.cache/
+node_modules/
+app/frontend/.next/
+app/frontend/out/
+# Kritische Evaluation: grosse Tabellen entstehen mit scripts/critical_evaluation.py neu
+evaluation/**/04_cell_scenario_results.csv
+evaluation/**/05_site_robustness.csv
+
+.ipynb_checkpoints/

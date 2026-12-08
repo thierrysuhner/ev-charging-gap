@@ -1,0 +1,2 @@
+training_points,test_units,identified_network_matches_live,unknown_opening_points,chance_calibration,default_chance
+10004,1846,True,11,deployed export (may include test sites),0.6

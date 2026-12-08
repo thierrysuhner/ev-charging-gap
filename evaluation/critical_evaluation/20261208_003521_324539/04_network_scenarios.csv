@@ -1,0 +1,25 @@
+charger,scenario,scenario_overrides,gap_cells,positive_point_NPV_cells,base_gap_retention,top50_jaccard,median_npv_chf,top50_gap_npv_sum_chf
+ac_22,Base,{},2,111,1.0,1.0,-9346.220400154565,24266.8313828662
+ac_22,Zero growth,"{""occupancy_growth"": 0}",0,18,0.0,0.0,-10466.301316271292,0.0
+ac_22,Energy +20%,"{""energy_multiplier"": 1.2}",0,26,0.0,0.0,-10434.427667544987,0.0
+ac_22,CAPEX +20%,"{""capex_multiplier"": 1.2}",0,35,0.0,0.0,-11746.220400154565,0.0
+ac_22,Demand -20%,"{""occupancy_multiplier"": 0.8}",0,20,0.0,0.0,-10318.581543208533,0.0
+ac_22,Combined downside,"{""occupancy_growth"": 0, ""energy_multiplier"": 1.2, ""capex_multiplier"": 1.2, ""occupancy_multiplier"": 0.8, ""discount_rate"": 0.08}",0,0,0.0,0.0,-14304.821179924827,0.0
+dc_50,Base,{},26,102,1.0,1.0,-38867.17761909219,1225212.7213791586
+dc_50,Zero growth,"{""occupancy_growth"": 0}",9,37,0.34615384615384615,0.34615384615384615,-41573.52744292401,436272.284679126
+dc_50,Energy +20%,"{""energy_multiplier"": 1.2}",14,48,0.5384615384615384,0.5384615384615384,-40923.579888148975,648461.9002763508
+dc_50,CAPEX +20%,"{""capex_multiplier"": 1.2}",13,50,0.5,0.5,-48015.17761909219,748737.6188397057
+dc_50,Demand -20%,"{""occupancy_multiplier"": 0.8}",12,41,0.46153846153846156,0.46153846153846156,-41272.154282471805,538804.1139905112
+dc_50,Combined downside,"{""occupancy_growth"": 0, ""energy_multiplier"": 1.2, ""capex_multiplier"": 1.2, ""occupancy_multiplier"": 0.8, ""discount_rate"": 0.08}",0,5,0.0,0.0,-53964.049661768106,0.0
+dc_150,Base,{},1330,2348,1.0,1.0,-55534.61247118183,8730702.263758007
+dc_150,Zero growth,"{""occupancy_growth"": 0}",277,1091,0.20827067669172933,1.0,-65775.74228891302,5628754.615791952
+dc_150,Energy +20%,"{""energy_multiplier"": 1.2}",672,1576,0.5052631578947369,0.8867924528301887,-61443.74249032534,7124986.338305702
+dc_150,CAPEX +20%,"{""capex_multiplier"": 1.2}",569,1448,0.42781954887218043,1.0,-73828.61247118183,7816002.263758007
+dc_150,Demand -20%,"{""occupancy_multiplier"": 0.8}",586,1219,0.4406015037593985,1.0,-64635.31261031329,5974180.679338016
+dc_150,Combined downside,"{""occupancy_growth"": 0, ""energy_multiplier"": 1.2, ""capex_multiplier"": 1.2, ""occupancy_multiplier"": 0.8, ""discount_rate"": 0.08}",5,49,0.0037593984962406013,0.1,-96160.71063002825,394746.29362342064
+dc_350,Base,{},52,412,1.0,1.0,-161651.9751100315,7332517.047603427
+dc_350,Zero growth,"{""occupancy_growth"": 0}",9,79,0.17307692307692307,0.18,-178306.2016273397,1325108.8762663577
+dc_350,Energy +20%,"{""energy_multiplier"": 1.2}",20,167,0.38461538461538464,0.4,-171253.9070079907,2994858.4704898708
+dc_350,CAPEX +20%,"{""capex_multiplier"": 1.2}",14,133,0.2692307692307692,0.28,-205101.9751100315,2542056.3816074147
+dc_350,Demand -20%,"{""occupancy_multiplier"": 0.8}",11,92,0.21153846153846154,0.22,-176451.62361373255,1627667.4964210296
+dc_350,Combined downside,"{""occupancy_growth"": 0, ""energy_multiplier"": 1.2, ""capex_multiplier"": 1.2, ""occupancy_multiplier"": 0.8, ""discount_rate"": 0.08}",0,1,0.0,0.0,-241163.5396159349,0.0

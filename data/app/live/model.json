@@ -1,0 +1,80 @@
+{
+  "model_version": "B-v2.3",
+  "model": "gbm_app",
+  "features": [
+    "pop",
+    "ev_bev",
+    "ev_phev",
+    "share_no_home_charging",
+    "car_km_weekday",
+    "max_dwv_pw",
+    "parking_public",
+    "parking_customers",
+    "parking_public_capacity",
+    "parking_customers_capacity",
+    "supermarkets",
+    "fuel_stations",
+    "pop_1km",
+    "ev_bev_1km",
+    "ev_no_home_1km",
+    "ev_no_home_per_cp_1km",
+    "poi_parking_public_300m",
+    "poi_parking_customers_300m",
+    "poi_supermarkets_300m",
+    "poi_fuel_stations_300m",
+    "cp_other_500m",
+    "cp_other_1000m",
+    "cp_dc_other_500m",
+    "cp_dc_other_1000m",
+    "cp_other_cell",
+    "cp_dc_other_cell",
+    "cp_other_3x3",
+    "cp_dc_other_3x3",
+    "dist_nearest_other_dc_km",
+    "ev_per_cp_3x3",
+    "dist_motorway_km",
+    "dist_ramp_km",
+    "dwv_max_300m",
+    "jobs_300m",
+    "jobs_1km",
+    "retail_jobs_1km",
+    "ladeart",
+    "max_power_kw",
+    "station_points",
+    "station_dc_points",
+    "open_24h",
+    "accessibility"
+  ],
+  "groups": {
+    "AC": [
+      "AC"
+    ],
+    "DC+HPC": [
+      "DC",
+      "HPC"
+    ]
+  },
+  "weighting": "hs",
+  "quantiles": [
+    0.1,
+    0.9
+  ],
+  "coverage": 0.8,
+  "offsets": {
+    "AC": 0.015187635074240015,
+    "DC": 0.014742583427971755,
+    "HPC": 0.021337468946496074
+  },
+  "station_sizes": {
+    "AC": 1.0,
+    "DC": 2.0,
+    "HPC": 2.0
+  },
+  "accessibility": "Free publicly accessible",
+  "open_24h": true,
+  "training_points": 13725,
+  "created": "2026-12-07T15:00:55+00:00",
+  "sklearn": "1.7.2",
+  "numpy": "2.3.3",
+  "python": "3.13.3"
+}

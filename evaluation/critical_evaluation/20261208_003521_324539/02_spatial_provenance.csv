@@ -1,0 +1,2 @@
+model_version,model_column,refitted,refit_reason,site_fold_pairs_match_export,reconstructed_features
+B-v2.3,gbm_app_w_hs,True,Missing columns: ['gbm_app_w_hs'],False,"dist_motorway_km,dist_ramp_km,dwv_max_300m,jobs_1km,jobs_300m,retail_jobs_1km"

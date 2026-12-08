@@ -1,0 +1,9 @@
+# DOMAIN comes from ~/ev-charging-gap/.env (the Azure name, ev-gap.austriaeast.cloudapp.azure.com).
+# ev-gap.tsuhner.com is the custom domain: DNS CNAME ev-gap.tsuhner.com -> the Azure name.
+# Caddy fetches a TLS certificate for every name automatically; as long as a name does not point to
+# the VM yet, it keeps retrying for that name and serves the others normally.
+# For a test without a domain set DOMAIN=:80 (plain HTTP on the VM's IP) and drop the custom domain.
+{$DOMAIN}, ev-gap.tsuhner.com {
+	encode zstd gzip
+	reverse_proxy app:8000
+}

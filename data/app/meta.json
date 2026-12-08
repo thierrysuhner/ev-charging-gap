@@ -1,0 +1,10 @@
+{
+  "source": "real",
+  "created": "2026-12-08T10:24:06+00:00",
+  "cells": 23414,
+  "predictions": 93656,
+  "model_version": [
+    "B-v2.3"
+  ],
+  "schema_problems": []
+}

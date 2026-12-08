@@ -1,0 +1,4 @@
+split,points,sites,assigned_blocks
+train,7634,2716,218
+calibration,2486,918,73
+test,3605,1152,73
